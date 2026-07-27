@@ -1,0 +1,42 @@
+# Edge-Optimized Crowd Dynamics Monitor
+# Local Device Config File
+
+camera:
+  id: "CAM-01"
+  source: 0                 # 0 for webcam, "rtsp://..." for IP Cam
+  fps: 15
+  width: 640
+  height: 480
+
+model:
+  path: "models/mobilenet_ssd_v2_coco_quant_postprocess.tflite"
+  confidence_threshold: 0.55
+  threads: 4
+
+analytics:
+  loiter_threshold_seconds: 60
+  max_occupancy_threshold: 15
+  
+  # Polygon coordinate lists (relative percent coordinates: 0 to 100)
+  occupancy_zone:
+    - [0, 0]
+    - [100, 0]
+    - [100, 100]
+    - [0, 100]
+
+  restricted_zone:
+    - [10, 10]
+    - [40, 10]
+    - [40, 50]
+    - [10, 50]
+
+  queue_zone:
+    - [50, 40]
+    - [90, 40]
+    - [90, 90]
+    - [50, 90]
+
+backend:
+  url: "https://your-central-backend.com/api/edge/telemetry"
+  token: "your-jwt-auth-token-here"
+  sync_interval_seconds: 2

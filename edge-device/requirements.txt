@@ -1,0 +1,7 @@
+opencv-python-headless>=4.8.0
+tensorflow-lite>=2.13.0
+numpy>=1.24.0
+requests>=2.31.0
+pyyaml>=6.0.1
+shapely>=2.0.1
+sqlite3-binary>=3.36.0

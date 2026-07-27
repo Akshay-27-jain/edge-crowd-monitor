@@ -1,0 +1,37 @@
+# Environment and Secret Files
+.env
+.env.*
+.env.example
+*.pem
+*.key
+*.p12
+*.crt
+*.pfx
+id_rsa
+id_dsa
+service-account.json
+firebase-admin.json
+credentials.json
+client_secret.json
+secrets.*
+config/secrets.*
+terraform.tfvars
+
+# Database and Telemetry Data Files
+*.db
+*.sqlite
+*.sqlite3
+data/
+data/*.json
+
+# Dependency and Build Artifacts
+node_modules/
+dist/
+build/
+coverage/
+
+# IDE and OS Artifacts
+.vscode/settings.json
+.idea/
+.DS_Store
+*.log

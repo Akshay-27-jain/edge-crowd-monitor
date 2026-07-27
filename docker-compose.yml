@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  # TimescaleDB / Postgres for high-volume time-series surveillance telemetry data
+  surveillance_db:
+    image: postgres:15-alpine
+    container_name: crowd_postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: crowd_admin
+      POSTGRES_PASSWORD: secure_db_password_90123
+      POSTGRES_DB: crowd_analytics_prod
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crowd_admin -d crowd_analytics_prod"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Centralized Analytics Backend Flask REST API Server
+  backend_api:
+    build:
+      context: ./backend
+      dockerfile: ../docker/Dockerfile.backend
+    container_name: crowd_backend_server
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://crowd_admin:secure_db_password_90123@surveillance_db:5432/crowd_analytics_prod
+      JWT_SECRET_KEY: edge-crowd-monitor-production-jwt-key-2026
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      PORT: 5000
+    ports:
+      - "5000:5000"
+    depends_on:
+      surveillance_db:
+        condition: service_healthy
+
+  # Live React Frontend Control Dashboard Dashboard (Vite static server)
+  frontend_dashboard:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile.frontend
+    container_name: crowd_frontend_dashboard
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:5000
+    depends_on:
+      - backend_api
+
+volumes:
+  pgdata:

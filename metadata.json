@@ -1,0 +1,6 @@
+{
+  "name": "Edge-Optimized Crowd Dynamics Monitor",
+  "description": "A real-time edge AI surveillance platform that monitors occupancy, queues, loitering, and restricted zones with local SQLite caching, local TFLite inference simulation, and centralized analytics dashboards.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

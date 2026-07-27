@@ -1,0 +1,27 @@
+# Build Stage
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+
+COPY package.json ./
+RUN npm install
+
+COPY . .
+RUN npm run build
+
+# Serve Stage
+FROM node:18-alpine
+
+WORKDIR /app
+
+# Install tsx globally to run server.ts in node
+RUN npm install -g tsx esbuild
+
+COPY --from=builder /app ./
+
+EXPOSE 3000
+
+ENV NODE_ENV=production
+
+# Run compiled full-stack server
+CMD ["node", "dist/server.cjs"]
